@@ -9,16 +9,16 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'text-primary': 'var(--text-primary)',
-        'text-secondary': 'var(--text-secondary)',
-        'bg-primary': 'var(--bg-primary)',
-        'bg-secondary': 'var(--bg-secondary)',
-        'accent-primary': 'var(--accent-primary)',
-        'accent-secondary': 'var(--accent-secondary)',
-        'gradient-start': 'var(--gradient-start)',
-        'gradient-end': 'var(--gradient-end)',
+        'text-primary': '#171717',
+        'text-secondary': '#525252',
+        'bg-primary': '#ffffff',
+        'bg-secondary': '#f5f5f5',
+        'accent-primary': '#ff5f6d',
+        'accent-secondary': '#ffc371',
+        'gradient-start': '#ff5f6d',
+        'gradient-end': '#ffc371',
+        'custom-magenta': '#ff00ff',
       },
-      magenta: '#ff00ff',
       backgroundImage: {
         'gradient': 'linear-gradient(to right, var(--gradient-start), var(--gradient-end))',
       },

@@ -38,8 +38,8 @@ export default function Home() {
   };
 
   return (
-    <div className="p-4">
-      <Link href="/create" className="bg-magenta text-black dark:text-white p-2 rounded mb-4 inline-block">Create Profile</Link>
+    <div className="p-4 pt-16">
+      <Link href="/create" className="bg-blue-500 text-black dark:text-white p-2 rounded mb-4 inline-block">Create Profile</Link>
       <input 
         type="text" 
         placeholder="Search by name or location" 
@@ -49,7 +49,7 @@ export default function Home() {
       />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredProfiles.map(profile => (
-          <div key={profile.id} className="bg-bg-secondary p-4 rounded shadow hover:scale-105 transition-transform">
+          <div key={profile.id} className="bg-primary p-4 rounded shadow hover:scale-105 transition-transform">
             <img src={profile.profileImage} alt={profile.fullName} className="w-16 h-16 rounded-full mb-2" />
             <h2 className="font-bold text-text-primary">{profile.fullName}</h2>
             <p className="text-text-secondary">{profile.bio}</p>
