@@ -1,7 +1,7 @@
 'use client';
 
 import { useForm } from 'react-hook-form';
-import { useRouter } from 'next/navigation';
+import { useRouter, useParams } from 'next/navigation';
 import { useEffect } from 'react';
 
 type FormData = {
@@ -12,18 +12,20 @@ type FormData = {
   linkedInUrl: string;
 };
 
-export default function EditProfile({ params }: { params: { id: string } }) {
+export default function EditProfile() {
+  const params = useParams();
+  const id = params.id as string;
   const { register, handleSubmit, reset } = useForm<FormData>();
   const router = useRouter();
 
   useEffect(() => {
-    fetch(`/api/profiles/${params.id}`)
+    fetch(`/api/profiles/${id}`)
       .then(res => res.json())
       .then(reset); // Pre-fill form with data
-  }, [params.id, reset]);
+  }, [id, reset]);
 
   const onSubmit = async (data: FormData) => {
-    await fetch(`/api/profiles/${params.id}`, {
+    await fetch(`/api/profiles/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
