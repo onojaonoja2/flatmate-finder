@@ -27,19 +27,3 @@ export async function GET() {
   return NextResponse.json(allProfiles);
 }
 
-export async function PUT(req: NextRequest) {
-  const body = await req.json();
-  const { id, ...updates } = body;
-
-  await db.update(profiles).set(updates).where(eq(profiles.id, id));
-  const updated = await db.select().from(profiles).where(eq(profiles.id, id));
-  return NextResponse.json(updated[0]);
-}
-
-export async function DELETE(req: NextRequest) {
-  const { searchParams } = req.nextUrl;
-  const id = parseInt(searchParams.get('id') || '0');
-
-  await db.delete(profiles).where(eq(profiles.id, id));
-  return NextResponse.json({ message: 'Deleted' });
-}
